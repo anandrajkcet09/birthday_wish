@@ -8,7 +8,7 @@ interface TypingMessageProps {
 }
 
 const DEFAULT_MESSAGE =
-  "Happy Birthday, my Princess! You make every ordinary moment feel special. I hope your day is filled with happiness, laughter and endless love. You deserve the entire universe! ❤️";
+  "Happy Birthday, my Alka! You make every ordinary moment feel special. I hope your day is filled with happiness, laughter and endless love. You deserve the entire universe! ❤️";
 
 export const TypingMessage: React.FC<TypingMessageProps> = ({
   message = DEFAULT_MESSAGE,
@@ -78,7 +78,7 @@ export const TypingMessage: React.FC<TypingMessageProps> = ({
             "Hamesha aise hi muskurati rehna..."
           </span>
           <span className="text-xs text-slate-500 font-sans font-medium">
-            Forever yours, <strong className="text-romantic-deepRose">Alex</strong>
+            Forever yours, <strong className="text-romantic-deepRose">Ankit</strong>
           </span>
         </motion.div>
       )}

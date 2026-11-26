@@ -1,7 +1,7 @@
 import { LoveLetterData } from '../types';
 
 export const LOVE_LETTER: LoveLetterData = {
-  greeting: 'My Dearest Princess,',
+  greeting: 'My Dearest Alka ❤️,',
   paragraphs: [
     "I don't know where to begin because words will never be enough to explain how special you are to me.",
     'You make my ordinary days beautiful. Your smile makes everything better, and your presence brings happiness into my life.',
@@ -10,7 +10,7 @@ export const LOVE_LETTER: LoveLetterData = {
     'Happy Birthday, My Favourite Person! ❤️',
   ],
   closing: 'Forever Yours,',
-  signature: 'Alex',
+  signature: 'Ankit',
 };
 
 // Full plain text representation for the typing animation

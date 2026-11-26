@@ -2,19 +2,17 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { InteractiveEnvelope } from './InteractiveEnvelope';
 import { LetterPaper } from './LetterPaper';
-import { MusicPlayer } from './MusicPlayer';
 import { soundController } from '../utils/audio';
 import confetti from 'canvas-confetti';
-import { Heart, Sparkles, ArrowRight, ArrowLeft, MailOpen } from 'lucide-react';
+import { Heart, Sparkles, ArrowRight, MailOpen } from 'lucide-react';
 
 interface LoveLetterSectionProps {
   onNavigateToReasons: () => void;
-  onBackToMemories: () => void;
+  onBackToMemories?: () => void;
 }
 
 export const LoveLetterSection: React.FC<LoveLetterSectionProps> = ({
   onNavigateToReasons,
-  onBackToMemories,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isTypingDone, setIsTypingDone] = useState(false);
@@ -44,25 +42,12 @@ export const LoveLetterSection: React.FC<LoveLetterSectionProps> = ({
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0, scale: 1.05, filter: 'blur(8px)' }}
-      transition={{ duration: 0.7 }}
-      className="relative z-10 w-full max-w-4xl mx-auto px-3 sm:px-6 py-6 sm:py-8 flex flex-col items-center min-h-[92vh]"
+      exit={{ opacity: 0, scale: 0.95 }}
+      transition={{ duration: 0.5 }}
+      className="relative z-10 w-full flex flex-col items-center py-2 px-1"
     >
-      {/* Top Bar with Navigation & Music Player */}
-      <div className="w-full flex items-center justify-between gap-2 mb-4 px-1">
-        <button
-          onClick={onBackToMemories}
-          className="px-3.5 py-1.5 rounded-full bg-white/70 hover:bg-white/95 backdrop-blur-md border border-romantic-pink-200 text-xs font-medium text-slate-700 hover:text-romantic-deepRose transition-all duration-200 flex items-center gap-1.5 shadow-sm cursor-pointer"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Memories</span>
-        </button>
-
-        <MusicPlayer />
-      </div>
-
       {/* Main Glassmorphism Container */}
-      <div className="w-full glass-card rounded-3xl p-4 xs:p-6 sm:p-10 shadow-2xl relative overflow-hidden flex flex-col items-center text-center">
+      <div className="w-full glass-card rounded-3xl p-3 sm:p-5 shadow-lg relative overflow-hidden flex flex-col items-center text-center border border-white/80">
         {/* Soft Ambient Radiance */}
         <div className="absolute top-0 left-10 w-64 h-64 bg-romantic-pink-200/40 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-10 right-10 w-64 h-64 bg-romantic-lavender-200/40 rounded-full blur-3xl pointer-events-none" />
@@ -72,7 +57,7 @@ export const LoveLetterSection: React.FC<LoveLetterSectionProps> = ({
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.6 }}
-          className="flex flex-col items-center max-w-xl mx-auto mb-6"
+          className="flex flex-col items-center max-w-xl mx-auto mb-4"
         >
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-romantic-pink-100/90 border border-romantic-pink-200 text-romantic-deepRose text-xs sm:text-sm font-medium shadow-sm mb-3">
             <MailOpen className="w-3.5 h-3.5 text-romantic-pink-500" />
@@ -135,7 +120,7 @@ export const LoveLetterSection: React.FC<LoveLetterSectionProps> = ({
 
               <p className="text-xs text-romantic-pink-500 font-script text-base mt-2 flex items-center gap-1">
                 <Heart className="w-3.5 h-3.5 fill-current" />
-                <span>Endless reasons, just one Sophia</span>
+                <span>Endless reasons, just one Alka</span>
               </p>
             </motion.div>
           )}
@@ -146,8 +131,8 @@ export const LoveLetterSection: React.FC<LoveLetterSectionProps> = ({
       <footer className="text-center py-4 mt-3">
         <p className="text-xs text-slate-500 flex items-center justify-center gap-1.5 font-medium">
           <span>Written from the heart by</span>
-          <span className="font-semibold text-romantic-deepRose font-romantic">Alex</span>
-          <span>for his Princess</span>
+          <span className="font-semibold text-romantic-deepRose font-romantic">Ankit</span>
+          <span>for his Alka</span>
           <span className="text-romantic-pink-500">❤️</span>
         </p>
       </footer>

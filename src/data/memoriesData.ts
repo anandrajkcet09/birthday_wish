@@ -54,34 +54,26 @@ export const MEMORY_PHOTOS: MemoryPhoto[] = [
 export const TIMELINE_MOMENTS: TimelineMoment[] = [
   {
     id: 1,
-    title: 'The Day We First Met',
-    date: 'A Beautiful Beginning',
+    title: 'The Day We First Met ❤️',
+    date: 'College Department Gate',
     description:
-      'The day our paths crossed and an ordinary afternoon turned into something unforgettable. I knew right then you were truly one of a kind.',
-    tag: 'First Hello ✨',
+      'I still remember the day I first saw you at the Collage Department gate. I never knew that one little glance would turn into such a beautiful memory. Maybe it was just an ordinary day for you, but for me, it was the beginning of something special. ❤️',
+    tag: 'First Glance 🌸',
   },
   {
     id: 2,
-    title: 'Our First Special Moment',
-    date: 'Under the Stars',
+    title: 'Our First Special Moment ❤️',
+    date: 'Station Dropping Memory',
     description:
-      'Sitting together, talking for hours until we forgot what time it was. That was the moment everything clicked in my heart.',
-    tag: 'Heartbeats ❤️',
+      'I still remember the day I came to drop you at the station. You held my hand by mistake for the first time, but that little accidental moment became a special memory for me. ❤️',
+    tag: 'Accidental Touch 🚉',
   },
   {
     id: 3,
-    title: 'A Day Full of Laughter',
-    date: 'Endless Smiles',
+    title: 'A Day Full of Laughter ❤️',
+    date: 'Endless Joy & Smiles',
     description:
-      'The silly jokes, spontaneous road trips, and laughing so hard our cheeks hurt. With you, every single second is joyful.',
-    tag: 'Pure Happiness 🌸',
-  },
-  {
-    id: 4,
-    title: 'Every Moment After That',
-    date: 'Forever & Always',
-    description:
-      'Every conversation, every little text, and every quiet smile. Falling in love with you more and more each passing day.',
-    tag: 'Endless Love 💫',
+      'Every moment with you is full of happiness and laughter. You always make me smile, even on my worst days. Being with you makes every ordinary moment feel special. I just love the way we laugh together. ❤️',
+    tag: 'Pure Happiness 😂',
   },
 ];

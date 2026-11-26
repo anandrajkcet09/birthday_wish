@@ -22,7 +22,7 @@ export const FlipCard: React.FC<FlipCardProps> = ({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-30px' }}
       transition={{ duration: 0.5, delay: index * 0.06 }}
-      className="h-64 sm:h-72 w-full perspective-[1000px] select-none"
+      className="h-56 xs:h-60 sm:h-64 w-full perspective-[1000px] select-none"
     >
       <div
         onClick={onToggle}
@@ -47,7 +47,7 @@ export const FlipCard: React.FC<FlipCardProps> = ({
       >
         {/* FRONT OF CARD */}
         <div
-          className="absolute inset-0 w-full h-full rounded-2xl p-5 sm:p-6 glass-card border border-white/90 shadow-md group-hover:shadow-xl transition-all duration-300 flex flex-col items-center justify-between text-center overflow-hidden"
+          className="absolute inset-0 w-full h-full rounded-2xl p-3.5 sm:p-5 glass-card border border-white/90 shadow-md group-hover:shadow-xl transition-all duration-300 flex flex-col items-center justify-between text-center overflow-hidden"
           style={{
             backfaceVisibility: 'hidden',
             WebkitBackfaceVisibility: 'hidden',
@@ -58,34 +58,34 @@ export const FlipCard: React.FC<FlipCardProps> = ({
 
           {/* Top Badge: Reason Number */}
           <div className="w-full flex items-center justify-between">
-            <span className="w-7 h-7 rounded-full bg-romantic-pink-100 border border-romantic-pink-200 text-romantic-deepRose text-xs font-bold font-sans flex items-center justify-center shadow-xs">
+            <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-romantic-pink-100 border border-romantic-pink-200 text-romantic-deepRose text-[10px] sm:text-xs font-bold font-sans flex items-center justify-center shadow-xs">
               #{card.number}
             </span>
-            <div className="p-1 text-romantic-pink-400 group-hover:scale-110 transition-transform">
-              <Sparkles className="w-4 h-4 text-amber-400 fill-amber-200" />
+            <div className="p-0.5 text-romantic-pink-400 group-hover:scale-110 transition-transform">
+              <Sparkles className="w-3.5 h-3.5 text-amber-400 fill-amber-200" />
             </div>
           </div>
 
           {/* Center Emoji & Title */}
           <div className="flex flex-col items-center my-auto">
-            <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl bg-gradient-to-tr from-romantic-pink-100 via-white to-romantic-lavender-100 border border-romantic-pink-200/60 shadow-sm flex items-center justify-center text-3xl sm:text-4xl mb-3 transform group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
+            <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-romantic-pink-100 via-white to-romantic-lavender-100 border border-romantic-pink-200/60 shadow-sm flex items-center justify-center text-2xl sm:text-3xl mb-2 transform group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
               {card.emoji}
             </div>
-            <h4 className="font-romantic text-base sm:text-lg font-bold text-slate-800 leading-tight px-1">
+            <h4 className="font-romantic text-xs sm:text-base font-bold text-slate-800 leading-tight px-1">
               {card.title}
             </h4>
           </div>
 
           {/* Bottom Flip Hint */}
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-romantic-pink-50 border border-romantic-pink-200/70 text-[11px] font-medium text-romantic-deepRose/90 shadow-2xs">
+          <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-romantic-pink-50 border border-romantic-pink-200/70 text-[10px] font-medium text-romantic-deepRose/90 shadow-2xs">
             <span>Tap to flip</span>
-            <Heart className="w-3 h-3 fill-romantic-pink-400 text-romantic-pink-400" />
+            <Heart className="w-2.5 h-2.5 fill-romantic-pink-400 text-romantic-pink-400" />
           </div>
         </div>
 
         {/* BACK OF CARD (Rotated 180deg) */}
         <div
-          className="absolute inset-0 w-full h-full rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-white via-romantic-cream-100 to-romantic-pink-50 border border-romantic-pink-300 shadow-xl flex flex-col items-center justify-between text-center overflow-hidden"
+          className="absolute inset-0 w-full h-full rounded-2xl p-3.5 sm:p-5 bg-gradient-to-br from-white via-romantic-cream-100 to-romantic-pink-50 border border-romantic-pink-300 shadow-xl flex flex-col items-center justify-between text-center overflow-hidden"
           style={{
             backfaceVisibility: 'hidden',
             WebkitBackfaceVisibility: 'hidden',
@@ -97,22 +97,22 @@ export const FlipCard: React.FC<FlipCardProps> = ({
 
           {/* Top Bar on back */}
           <div className="w-full flex items-center justify-between">
-            <span className="text-xs font-semibold text-romantic-deepRose tracking-wider uppercase">
+            <span className="text-[10px] sm:text-xs font-semibold text-romantic-deepRose tracking-wider uppercase">
               Reason #{card.number}
             </span>
-            <Heart className="w-4 h-4 text-romantic-pink-500 fill-romantic-pink-400 animate-pulse" />
+            <Heart className="w-3.5 h-3.5 text-romantic-pink-500 fill-romantic-pink-400 animate-pulse" />
           </div>
 
           {/* Center Message */}
           <div className="my-auto px-1">
-            <p className="font-romantic text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+            <p className="font-romantic text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
               "{card.message}"
             </p>
           </div>
 
           {/* Flip Back Hint */}
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-sans font-medium text-slate-400 hover:text-romantic-deepRose transition-colors">
-            <RotateCcw className="w-3 h-3" />
+          <div className="inline-flex items-center gap-1 text-[10px] font-sans font-medium text-slate-400 hover:text-romantic-deepRose transition-colors">
+            <RotateCcw className="w-2.5 h-2.5" />
             <span>Tap to flip back</span>
           </div>
         </div>

@@ -70,7 +70,7 @@ export const PolaroidCard: React.FC<PolaroidCardProps> = ({ photo, index, onClic
           <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-tr from-romantic-pink-200 via-romantic-rose/30 to-romantic-lavender-200 text-romantic-deepRose p-4 text-center">
             <ImageIcon className="w-8 h-8 mb-2 opacity-80" />
             <span className="text-xs font-script font-semibold">{photo.caption}</span>
-            <span className="text-[10px] text-slate-500 mt-1">Sophia & Alex ❤️</span>
+            <span className="text-[10px] text-slate-500 mt-1">Alka & Ankit ❤️</span>
           </div>
         ) : (
           <img

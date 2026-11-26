@@ -2,19 +2,17 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BirthdayCake } from './BirthdayCake';
 import { TypingMessage } from './TypingMessage';
-import { MusicPlayer } from './MusicPlayer';
 import { soundController } from '../utils/audio';
 import confetti from 'canvas-confetti';
-import { Heart, Sparkles, ArrowRight, ArrowLeft } from 'lucide-react';
+import { Heart, Sparkles, ArrowRight } from 'lucide-react';
 
 interface CelebrationScreenProps {
   onNavigateToMemories: () => void;
-  onBackToLanding: () => void;
+  onBackToLanding?: () => void;
 }
 
 export const CelebrationScreen: React.FC<CelebrationScreenProps> = ({
   onNavigateToMemories,
-  onBackToLanding,
 }) => {
   const [wished, setWished] = useState(false);
 
@@ -76,25 +74,12 @@ export const CelebrationScreen: React.FC<CelebrationScreenProps> = ({
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0, scale: 1.05, filter: 'blur(8px)' }}
-      transition={{ duration: 0.7 }}
-      className="relative z-10 w-full max-w-2xl mx-auto px-3 sm:px-6 py-6 sm:py-8 flex flex-col items-center justify-between min-h-[92vh]"
+      exit={{ opacity: 0, scale: 0.95 }}
+      transition={{ duration: 0.5 }}
+      className="relative z-10 w-full flex flex-col items-center justify-center my-auto py-3 px-2"
     >
-      {/* Top Bar with Return button & Music Player */}
-      <div className="w-full flex items-center justify-between gap-2 mb-2 px-1">
-        <button
-          onClick={onBackToLanding}
-          className="px-3 py-1.5 rounded-full bg-white/60 hover:bg-white/90 backdrop-blur-md border border-romantic-pink-200 text-xs font-medium text-slate-600 hover:text-romantic-deepRose transition-all duration-200 flex items-center gap-1.5 shadow-sm cursor-pointer"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back</span>
-        </button>
-
-        <MusicPlayer />
-      </div>
-
       {/* Main Glassmorphism Celebration Card */}
-      <div className="w-full glass-card rounded-3xl p-4 xs:p-6 sm:p-9 my-auto flex flex-col items-center text-center relative overflow-hidden">
+      <div className="w-full glass-card rounded-3xl p-4 sm:p-6 my-auto flex flex-col items-center text-center relative overflow-hidden shadow-lg border border-white/80">
         {/* Soft Decorative Ambient Halos */}
         <div className="absolute -top-10 -right-10 w-40 h-40 bg-romantic-pink-200/50 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-romantic-lavender-200/50 rounded-full blur-3xl pointer-events-none" />
@@ -104,31 +89,31 @@ export const CelebrationScreen: React.FC<CelebrationScreenProps> = ({
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-romantic-pink-100/90 border border-romantic-pink-200 text-romantic-deepRose text-xs sm:text-sm font-medium shadow-sm mb-3"
+          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-romantic-pink-100/90 border border-romantic-pink-200 text-romantic-deepRose text-xs font-medium shadow-xs mb-2"
         >
           <Sparkles className="w-3.5 h-3.5 text-amber-500 fill-amber-300" />
           <span>Celebration Time</span>
           <span className="text-sm">🎂</span>
         </motion.div>
 
-        {/* 1. Header: "Happy Birthday, Sophia! ❤️" */}
+        {/* 1. Header: "Happy Birthday, Alka! ❤️" */}
         <motion.h1
           initial={{ y: 15, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.1 }}
           className="font-romantic text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-800 tracking-tight leading-tight mb-1 text-glow"
         >
-          Happy Birthday, <span className="font-script text-romantic-deepRose text-4xl sm:text-5xl lg:text-6xl">Sophia</span>! ❤️
+          Happy Birthday, <span className="font-script text-romantic-deepRose text-4xl sm:text-5xl lg:text-6xl">Alka</span>! ❤️
         </motion.h1>
 
-        {/* Subtitle: "Today is all about you, Princess." */}
+        {/* Subtitle: "Today is all about you, Alka." */}
         <motion.p
           initial={{ y: 15, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-sm sm:text-base lg:text-lg text-slate-600 font-medium mb-3"
         >
-          Today is all about you, <span className="font-script text-romantic-deepRose text-lg sm:text-xl font-bold">Princess</span>.
+          Today is all about you, <span className="font-script text-romantic-deepRose text-lg sm:text-xl font-bold">Alka</span>.
         </motion.p>
 
         {/* 2. Animated Birthday Cake Component */}
@@ -147,7 +132,7 @@ export const CelebrationScreen: React.FC<CelebrationScreenProps> = ({
               className="w-full mt-4"
             >
               <TypingMessage
-                message="Happy Birthday, my Princess! You make every ordinary moment feel special. I hope your day is filled with happiness, laughter and endless love. You deserve the entire universe! ❤️"
+                message="Happy Birthday, my Alka! You make every ordinary moment feel special. I hope your day is filled with happiness, laughter and endless love. You deserve the entire universe! ❤️"
                 speed={28}
               />
             </motion.div>
@@ -180,7 +165,7 @@ export const CelebrationScreen: React.FC<CelebrationScreenProps> = ({
       <footer className="text-center py-2 mt-2">
         <p className="text-xs text-slate-500 flex items-center justify-center gap-1.5 font-medium">
           <span>Always & Forever</span>
-          <span className="text-romantic-deepRose font-romantic font-semibold">Alex & Sophia</span>
+          <span className="text-romantic-deepRose font-romantic font-semibold">Ankit & Alka</span>
           <span>❤️</span>
         </p>
       </footer>

@@ -4,10 +4,10 @@
  */
 export const SITE_CONFIG = {
   boyfriend: {
-    name: 'Alex',
+    name: 'Ankit',
   },
   girlfriend: {
-    name: 'Sophia',
+    name: 'Alka',
     nickname: 'Princess',
   },
   event: {

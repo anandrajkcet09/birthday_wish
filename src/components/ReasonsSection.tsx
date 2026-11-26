@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FlipCard } from './FlipCard';
-import { MusicPlayer } from './MusicPlayer';
 import { REASONS_DATA } from '../data/reasonsData';
 import { soundController } from '../utils/audio';
 import confetti from 'canvas-confetti';
@@ -9,7 +8,6 @@ import {
   Heart,
   Sparkles,
   ArrowRight,
-  ArrowLeft,
   Eye,
   EyeOff,
   CheckCircle2,
@@ -18,12 +16,11 @@ import {
 
 interface ReasonsSectionProps {
   onNavigateToFinalSurprise: () => void;
-  onBackToLetter: () => void;
+  onBackToLetter?: () => void;
 }
 
 export const ReasonsSection: React.FC<ReasonsSectionProps> = ({
   onNavigateToFinalSurprise,
-  onBackToLetter,
 }) => {
   // Set of card IDs currently flipped open
   const [flippedCards, setFlippedCards] = useState<Set<number>>(new Set());
@@ -92,25 +89,12 @@ export const ReasonsSection: React.FC<ReasonsSectionProps> = ({
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0, scale: 1.05, filter: 'blur(8px)' }}
-      transition={{ duration: 0.7 }}
-      className="relative z-10 w-full max-w-6xl mx-auto px-3 sm:px-6 py-6 sm:py-8 flex flex-col items-center min-h-[92vh]"
+      exit={{ opacity: 0, scale: 0.95 }}
+      transition={{ duration: 0.5 }}
+      className="relative z-10 w-full flex flex-col items-center py-2 px-1"
     >
-      {/* Top Bar with Navigation & Music Player */}
-      <div className="w-full flex items-center justify-between gap-2 mb-4 px-1">
-        <button
-          onClick={onBackToLetter}
-          className="px-3.5 py-1.5 rounded-full bg-white/70 hover:bg-white/95 backdrop-blur-md border border-romantic-pink-200 text-xs font-medium text-slate-700 hover:text-romantic-deepRose transition-all duration-200 flex items-center gap-1.5 shadow-sm cursor-pointer"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Letter</span>
-        </button>
-
-        <MusicPlayer />
-      </div>
-
       {/* Main Glassmorphism Container */}
-      <div className="w-full glass-card rounded-3xl p-4 xs:p-6 sm:p-10 shadow-2xl relative overflow-hidden flex flex-col items-center">
+      <div className="w-full glass-card rounded-3xl p-3 sm:p-5 shadow-lg relative overflow-hidden flex flex-col items-center border border-white/80">
         {/* Soft Ambient Radiance */}
         <div className="absolute top-0 right-10 w-72 h-72 bg-romantic-pink-200/40 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-10 left-10 w-72 h-72 bg-romantic-lavender-200/40 rounded-full blur-3xl pointer-events-none" />
@@ -120,9 +104,9 @@ export const ReasonsSection: React.FC<ReasonsSectionProps> = ({
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.6 }}
-          className="flex flex-col items-center text-center max-w-xl mx-auto mb-6"
+          className="flex flex-col items-center text-center max-w-xl mx-auto mb-4"
         >
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-romantic-pink-100/90 border border-romantic-pink-200 text-romantic-deepRose text-xs sm:text-sm font-medium shadow-sm mb-3">
+          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-romantic-pink-100/90 border border-romantic-pink-200 text-romantic-deepRose text-xs font-medium shadow-2xs mb-2">
             <Heart className="w-3.5 h-3.5 text-romantic-pink-500 fill-romantic-pink-400" />
             <span>Countless Reasons</span>
             <Sparkles className="w-3.5 h-3.5 text-amber-500 fill-amber-300" />
@@ -185,7 +169,7 @@ export const ReasonsSection: React.FC<ReasonsSectionProps> = ({
         </div>
 
         {/* 2. RESPONSIVE GRID OF 8 INTERACTIVE FLIP CARDS */}
-        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 py-2 px-1">
+        <div className="w-full grid grid-cols-2 gap-2.5 sm:gap-3.5 py-2 px-0.5">
           {REASONS_DATA.map((card, index) => (
             <FlipCard
               key={card.id}
@@ -218,7 +202,7 @@ export const ReasonsSection: React.FC<ReasonsSectionProps> = ({
               </h4>
 
               <p className="font-script text-lg sm:text-xl text-romantic-pink-600 mt-1">
-                Forever fascinated by everything you are, Sophia.
+                Forever fascinated by everything you are, Alka.
               </p>
             </motion.div>
           )}
@@ -261,8 +245,8 @@ export const ReasonsSection: React.FC<ReasonsSectionProps> = ({
       <footer className="text-center py-4 mt-3">
         <p className="text-xs text-slate-500 flex items-center justify-center gap-1.5 font-medium">
           <span>Every reason belongs to</span>
-          <span className="font-semibold text-romantic-deepRose font-romantic">Sophia</span>
-          <span>from Alex</span>
+          <span className="font-semibold text-romantic-deepRose font-romantic">Alka</span>
+          <span>from Ankit</span>
           <span className="text-romantic-pink-500">❤️</span>
         </p>
       </footer>

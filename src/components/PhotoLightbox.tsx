@@ -151,7 +151,7 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
 
               {currentPhoto.date && (
                 <p className="text-xs sm:text-sm text-slate-500 font-medium">
-                  {currentPhoto.date} • Sophia & Alex
+                  {currentPhoto.date} • Alka & Ankit
                 </p>
               )}
             </div>

@@ -170,7 +170,7 @@ export const BirthdayCake: React.FC<BirthdayCakeProps> = ({ wished, onMakeWish }
           {/* Decorative Hearts on Top Tier */}
           <div className="mt-auto mb-2 flex items-center gap-2 text-romantic-deepRose/70 text-xs font-semibold">
             <span>❤️</span>
-            <span className="font-script text-romantic-deepRose text-sm">Sophia</span>
+            <span className="font-script text-romantic-deepRose text-sm">Alka</span>
             <span>❤️</span>
           </div>
         </div>

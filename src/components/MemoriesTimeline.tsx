@@ -22,55 +22,43 @@ export const MemoriesTimeline: React.FC<MemoriesTimelineProps> = ({ moments }) =
   };
 
   return (
-    <div className="relative w-full max-w-2xl mx-auto py-6 px-2 sm:px-4">
-      {/* Central Timeline Vertical Track */}
-      <div className="absolute left-6 sm:left-1/2 top-8 bottom-8 w-0.5 bg-gradient-to-b from-romantic-pink-300 via-romantic-rose to-romantic-lavender-300 transform -translate-x-1/2 pointer-events-none" />
+    <div className="relative w-full py-4 px-1">
+      {/* Timeline Vertical Track */}
+      <div className="absolute left-4 top-6 bottom-6 w-0.5 bg-gradient-to-b from-romantic-pink-300 via-romantic-rose to-romantic-lavender-300 pointer-events-none" />
 
-      <div className="space-y-8 sm:space-y-12">
+      <div className="space-y-6">
         {moments.map((moment, index) => {
-          const isEven = index % 2 === 0;
-
           return (
             <motion.div
               key={moment.id}
-              initial={{ opacity: 0, y: 25 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className={`relative flex flex-col sm:flex-row items-start sm:items-center ${
-                isEven ? 'sm:flex-row-reverse' : ''
-              }`}
+              viewport={{ once: true, margin: '-30px' }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              className="relative flex items-start"
             >
-              {/* Timeline Center Node Badge */}
-              <div className="absolute left-6 sm:left-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white border-2 border-romantic-pink-300 shadow-md flex items-center justify-center z-10 transition-transform hover:scale-110">
+              {/* Timeline Node Badge */}
+              <div className="absolute left-4 -translate-x-1/2 w-8 h-8 rounded-full bg-white border-2 border-romantic-pink-400 shadow-md flex items-center justify-center z-10">
                 {getIcon(index)}
               </div>
 
               {/* Content Card */}
-              <div
-                className={`ml-14 sm:ml-0 sm:w-1/2 ${
-                  isEven ? 'sm:pr-10 sm:text-right' : 'sm:pl-10 sm:text-left'
-                }`}
-              >
-                <div className="glass-card rounded-2xl p-4 sm:p-5 shadow-md border border-white/80 hover:shadow-lg transition-all duration-300">
+              <div className="ml-10 w-[calc(100%-2.5rem)]">
+                <div className="glass-card rounded-2xl p-4 shadow-md border border-white/90 hover:shadow-lg transition-all duration-300 text-left">
                   {/* Tag / Date */}
-                  <div
-                    className={`flex items-center gap-2 mb-1.5 ${
-                      isEven ? 'sm:justify-end' : 'justify-start'
-                    }`}
-                  >
+                  <div className="flex items-center gap-1.5 mb-1.5 flex-wrap">
                     {moment.tag && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-romantic-pink-100/90 text-romantic-deepRose text-[11px] font-semibold tracking-wide">
+                      <span className="px-2.5 py-0.5 rounded-full bg-romantic-pink-100/90 text-romantic-deepRose text-[10px] font-semibold tracking-wide">
                         {moment.tag}
                       </span>
                     )}
-                    <span className="text-xs text-slate-400 font-medium">
+                    <span className="text-[11px] text-slate-400 font-medium">
                       {moment.date}
                     </span>
                   </div>
 
                   {/* Title */}
-                  <h4 className="font-romantic text-base sm:text-lg font-bold text-slate-800 mb-1">
+                  <h4 className="font-romantic text-base font-bold text-slate-800 mb-1 leading-snug">
                     {moment.title}
                   </h4>
 

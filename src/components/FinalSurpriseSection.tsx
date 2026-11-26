@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MusicPlayer } from './MusicPlayer';
 import { soundController } from '../utils/audio';
 import confetti from 'canvas-confetti';
 import {
@@ -15,12 +14,11 @@ import {
 
 interface FinalSurpriseSectionProps {
   onReplay: () => void;
-  onBackToReasons: () => void;
+  onBackToReasons?: () => void;
 }
 
 export const FinalSurpriseSection: React.FC<FinalSurpriseSectionProps> = ({
   onReplay,
-  onBackToReasons,
 }) => {
   const [loveSent, setLoveSent] = useState(false);
   const [burstScale, setBurstScale] = useState(1);
@@ -132,20 +130,8 @@ export const FinalSurpriseSection: React.FC<FinalSurpriseSectionProps> = ({
         ))}
       </div>
 
-      {/* Top Bar with Navigation & Music Player */}
-      <div className="w-full max-w-4xl flex items-center justify-between gap-2 mb-4 px-1">
-        <button
-          onClick={onBackToReasons}
-          className="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 text-xs font-medium text-white transition-all duration-200 flex items-center gap-1.5 shadow-sm cursor-pointer"
-        >
-          <span>← Back to Reasons</span>
-        </button>
-
-        <MusicPlayer className="bg-white/15 border-white/20 text-white" />
-      </div>
-
       {/* Main Glassmorphism Cinematic Container */}
-      <div className="w-full max-w-3xl glass-card rounded-3xl p-4 xs:p-6 sm:p-12 shadow-2xl relative overflow-hidden flex flex-col items-center text-center my-auto border-white/25 bg-black/35 backdrop-blur-xl">
+      <div className="w-full glass-card rounded-3xl p-4 sm:p-6 shadow-2xl relative overflow-hidden flex flex-col items-center text-center my-auto border-white/25 bg-black/40 backdrop-blur-xl">
         {/* Ambient Interior Halo */}
         <div className="absolute top-0 right-1/4 w-72 h-72 bg-romantic-pink-500/20 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-1/4 w-72 h-72 bg-romantic-lavender-500/20 rounded-full blur-3xl pointer-events-none" />
@@ -164,7 +150,7 @@ export const FinalSurpriseSection: React.FC<FinalSurpriseSectionProps> = ({
           </div>
 
           <h2 className="font-romantic text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-2 drop-shadow-md">
-            One Last Thing, My <span className="font-script text-romantic-pink-300 text-4xl sm:text-6xl lg:text-7xl">Princess...</span>
+            One Last Thing, My <span className="font-script text-romantic-pink-300 text-4xl sm:text-6xl lg:text-7xl">Alka...</span>
           </h2>
 
           <p className="font-script text-xl sm:text-2xl text-romantic-pink-200 mt-1">
@@ -218,7 +204,7 @@ export const FinalSurpriseSection: React.FC<FinalSurpriseSectionProps> = ({
             transition={{ duration: 0.6, delay: 1.2 }}
             className="text-romantic-rose font-bold text-lg sm:text-xl pt-1 font-romantic"
           >
-            Happy Birthday, Sophia! ❤️
+            Happy Birthday, Alka! ❤️
           </motion.p>
         </motion.div>
 
@@ -288,7 +274,7 @@ export const FinalSurpriseSection: React.FC<FinalSurpriseSectionProps> = ({
             transition={{ duration: 0.8, delay: 0.5 }}
             className="font-script text-4xl sm:text-5xl text-romantic-pink-300 font-bold tracking-wider drop-shadow-md"
           >
-            With Love, Alex ❤️
+            With Love, Ankit ❤️
           </motion.span>
         </div>
 
@@ -312,9 +298,9 @@ export const FinalSurpriseSection: React.FC<FinalSurpriseSectionProps> = ({
       {/* Cinematic Footer */}
       <footer className="text-center py-4 mt-2">
         <p className="text-xs text-slate-400 font-medium flex items-center justify-center gap-1.5">
-          <span>Made for Sophia</span>
+          <span>Made for Alka</span>
           <span>•</span>
-          <span className="text-romantic-pink-300 font-romantic">Happy Birthday Princess</span>
+          <span className="text-romantic-pink-300 font-romantic">Happy Birthday Alka</span>
           <Heart className="w-3.5 h-3.5 fill-romantic-pink-400 text-romantic-pink-400 inline" />
         </p>
       </footer>
