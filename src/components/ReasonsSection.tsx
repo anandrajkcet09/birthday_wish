@@ -42,15 +42,20 @@ export const ReasonsSection: React.FC<ReasonsSectionProps> = ({
       } else {
         next.add(id);
       }
-      // Auto‑advance after showing back side
-      if (isNowFlipped && activeReasonIndex < totalCards - 1) {
-        setTimeout(() => {
-          handleNextReason();
-        }, 600);
-      }
+      // No auto-advance; user will tap again to go next
       return next;
     });
     setDiscoveredCards((prev) => new Set(prev).add(id));
+  };
+
+  // Handle tap on card: flip if front, go next if back
+  const handleCardTap = () => {
+    if (isCurrentFlipped) {
+      // advance to next card
+      handleNextReason();
+    } else {
+      handleToggleCard(currentCard.id);
+    }
   };
 
   const handleNextReason = () => {
@@ -58,6 +63,12 @@ export const ReasonsSection: React.FC<ReasonsSectionProps> = ({
     if (activeReasonIndex < totalCards - 1) {
       const nextIdx = activeReasonIndex + 1;
       setActiveReasonIndex(nextIdx);
+      // Ensure next card starts unflipped
+      setFlippedCards((prev) => {
+        const next = new Set(prev);
+        next.delete(REASONS_DATA[nextIdx].id);
+        return next;
+      });
       setDiscoveredCards((prev) => new Set(prev).add(REASONS_DATA[nextIdx].id));
     }
   };
