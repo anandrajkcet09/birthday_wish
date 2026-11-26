@@ -36,7 +36,7 @@ export const ReasonsSection: React.FC<ReasonsSectionProps> = ({
     soundController.playChime();
     setFlippedCards((prev) => {
       const next = new Set(prev);
-      const isNowFlipped = !next.has(id);
+      // const isNowFlipped = !next.has(id);
       if (next.has(id)) {
         next.delete(id);
       } else {
@@ -172,7 +172,7 @@ export const ReasonsSection: React.FC<ReasonsSectionProps> = ({
                   card={currentCard}
                   index={activeReasonIndex}
                   isFlipped={isCurrentFlipped}
-                  onToggle={() => handleToggleCard(currentCard.id)}
+                  onToggle={handleCardTap}
                 />
               </motion.div>
             </AnimatePresence>
