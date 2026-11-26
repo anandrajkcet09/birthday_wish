@@ -64,9 +64,9 @@ export const FinalSurpriseSection: React.FC<FinalSurpriseSectionProps> = ({
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0, scale: 1.05, filter: 'blur(8px)' }}
-      transition={{ duration: 0.8 }}
-      className="relative z-10 w-full min-h-screen py-8 px-3 sm:px-6 flex flex-col items-center justify-between text-white overflow-hidden"
+      exit={{ opacity: 0, scale: 0.95 }}
+      transition={{ duration: 0.4 }}
+      className="relative z-10 w-full h-full py-2 px-1 flex flex-col justify-between items-center text-white overflow-hidden select-none"
     >
       {/* CINEMATIC NIGHT SKY BACKGROUND */}
       <div className="fixed inset-0 pointer-events-none -z-20 bg-gradient-to-b from-[#090b16] via-[#1a102f] to-[#3a1c3d]" />
@@ -131,7 +131,7 @@ export const FinalSurpriseSection: React.FC<FinalSurpriseSectionProps> = ({
       </div>
 
       {/* Main Glassmorphism Cinematic Container */}
-      <div className="w-full glass-card rounded-3xl p-4 sm:p-6 shadow-2xl relative overflow-hidden flex flex-col items-center text-center my-auto border-white/25 bg-black/40 backdrop-blur-xl">
+      <div className="w-full h-full glass-card rounded-3xl p-3.5 sm:p-5 shadow-2xl relative overflow-hidden flex flex-col justify-between items-center text-center border-white/25 bg-black/40 backdrop-blur-xl">
         {/* Ambient Interior Halo */}
         <div className="absolute top-0 right-1/4 w-72 h-72 bg-romantic-pink-500/20 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-1/4 w-72 h-72 bg-romantic-lavender-500/20 rounded-full blur-3xl pointer-events-none" />
@@ -141,19 +141,19 @@ export const FinalSurpriseSection: React.FC<FinalSurpriseSectionProps> = ({
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.7 }}
-          className="flex flex-col items-center max-w-xl mx-auto mb-6"
+          className="flex flex-col items-center max-w-xl mx-auto mb-3"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-romantic-pink-200 text-xs sm:text-sm font-medium shadow-sm mb-4 backdrop-blur-md">
-            <Stars className="w-4 h-4 text-amber-300" />
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-romantic-pink-200 text-xs font-medium shadow-sm mb-2 backdrop-blur-md">
+            <Stars className="w-3.5 h-3.5 text-amber-300" />
             <span>Under The Starlight</span>
-            <Moon className="w-3.5 h-3.5 text-amber-200" />
+            <Moon className="w-3 h-3 text-amber-200" />
           </div>
 
-          <h2 className="font-romantic text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-2 drop-shadow-md">
-            One Last Thing, My <span className="font-script text-romantic-pink-300 text-4xl sm:text-6xl lg:text-7xl">Alka...</span>
+          <h2 className="font-romantic text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight mb-1 drop-shadow-md">
+            One Last Thing, My <span className="font-script text-romantic-pink-300 text-3xl sm:text-4xl">Alka...</span>
           </h2>
 
-          <p className="font-script text-xl sm:text-2xl text-romantic-pink-200 mt-1">
+          <p className="font-script text-base sm:text-lg text-romantic-pink-200 mt-0.5">
             "Kyunki tumse behtar koi aur ho hi nahi sakta..."
           </p>
         </motion.div>
@@ -163,7 +163,7 @@ export const FinalSurpriseSection: React.FC<FinalSurpriseSectionProps> = ({
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="w-full max-w-xl mx-auto my-4 p-6 sm:p-8 rounded-2xl bg-white/10 border border-white/20 shadow-inner backdrop-blur-md text-left font-romantic text-slate-100 text-base sm:text-lg leading-relaxed space-y-4"
+          className="w-full max-w-xl mx-auto my-3 p-4 sm:p-5 rounded-2xl bg-white/10 border border-white/20 shadow-inner backdrop-blur-md text-left font-romantic text-slate-100 text-xs sm:text-sm leading-relaxed space-y-2.5"
         >
           <motion.p
             initial={{ opacity: 0, x: -10 }}
@@ -202,7 +202,7 @@ export const FinalSurpriseSection: React.FC<FinalSurpriseSectionProps> = ({
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 1.2 }}
-            className="text-romantic-rose font-bold text-lg sm:text-xl pt-1 font-romantic"
+            className="text-romantic-rose font-bold text-sm sm:text-base pt-1 font-romantic text-center"
           >
             Happy Birthday, Alka! ❤️
           </motion.p>

@@ -75,11 +75,11 @@ export const CelebrationScreen: React.FC<CelebrationScreenProps> = ({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.5 }}
-      className="relative z-10 w-full flex flex-col items-center justify-center my-auto py-3 px-2"
+      transition={{ duration: 0.4 }}
+      className="relative z-10 w-full h-full flex flex-col justify-between items-center py-2 px-1 text-center select-none"
     >
       {/* Main Glassmorphism Celebration Card */}
-      <div className="w-full glass-card rounded-3xl p-4 sm:p-6 my-auto flex flex-col items-center text-center relative overflow-hidden shadow-lg border border-white/80">
+      <div className="w-full h-full glass-card rounded-3xl p-3.5 sm:p-5 flex flex-col justify-between items-center text-center relative overflow-hidden shadow-lg border border-white/85">
         {/* Soft Decorative Ambient Halos */}
         <div className="absolute -top-10 -right-10 w-40 h-40 bg-romantic-pink-200/50 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-romantic-lavender-200/50 rounded-full blur-3xl pointer-events-none" />

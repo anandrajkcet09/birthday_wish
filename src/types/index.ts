@@ -1,4 +1,13 @@
-export type Screen = 'landing' | 'celebration' | 'memories' | 'letter' | 'reasons' | 'final';
+export type Screen =
+  | 'landing'
+  | 'celebration'
+  | 'story-1'
+  | 'story-2'
+  | 'story-3'
+  | 'photos'
+  | 'letter'
+  | 'reasons'
+  | 'final';
 
 export interface ParticleItem {
   id: number;

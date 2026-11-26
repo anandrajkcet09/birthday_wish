@@ -1,13 +1,15 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FloatingParticles } from './components/FloatingParticles';
 import { LandingPage } from './components/LandingPage';
 import { CelebrationScreen } from './components/CelebrationScreen';
-import { MemoriesSection } from './components/MemoriesSection';
-import { LoveLetterSection } from './components/LoveLetterSection';
+import { StoryMomentCard } from './components/StoryMomentCard';
+import { PhotoGalleryCard } from './components/PhotoGalleryCard';
+import { LoveLetterCard } from './components/LoveLetterCard';
 import { ReasonsSection } from './components/ReasonsSection';
 import { FinalSurpriseSection } from './components/FinalSurpriseSection';
 import { MusicPlayer } from './components/MusicPlayer';
+import { TIMELINE_MOMENTS } from './data/memoriesData';
 import { ChevronLeft, ChevronRight, RotateCcw, Heart } from 'lucide-react';
 import type { Variants } from 'framer-motion';
 import type { Screen } from './types';
@@ -20,8 +22,11 @@ interface ScreenMeta {
 
 const SCREENS: ScreenMeta[] = [
   { id: 'landing', title: 'Surprise', icon: '🎁' },
-  { id: 'celebration', title: 'Celebration', icon: '🎂' },
-  { id: 'memories', title: 'Memories', icon: '📸' },
+  { id: 'celebration', title: 'Cake', icon: '🎂' },
+  { id: 'story-1', title: 'First Met', icon: '🌸' },
+  { id: 'story-2', title: 'First Moment', icon: '🚉' },
+  { id: 'story-3', title: 'Laughter', icon: '😂' },
+  { id: 'photos', title: 'Album', icon: '📸' },
   { id: 'letter', title: 'Letter', icon: '💌' },
   { id: 'reasons', title: 'Reasons', icon: '❤️' },
   { id: 'final', title: 'Finale', icon: '🌙' },
@@ -29,21 +34,21 @@ const SCREENS: ScreenMeta[] = [
 
 const slideVariants: Variants = {
   enter: (dir: number) => ({
-    x: dir > 0 ? 60 : -60,
+    x: dir > 0 ? 50 : -50,
     opacity: 0,
-    scale: 0.97,
+    scale: 0.98,
   }),
   center: {
     x: 0,
     opacity: 1,
     scale: 1,
-    transition: { duration: 0.4, ease: 'easeOut' },
+    transition: { duration: 0.35, ease: 'easeOut' },
   },
   exit: (dir: number) => ({
-    x: dir > 0 ? -60 : 60,
+    x: dir > 0 ? -50 : 50,
     opacity: 0,
-    scale: 0.97,
-    transition: { duration: 0.3, ease: 'easeIn' },
+    scale: 0.98,
+    transition: { duration: 0.25, ease: 'easeIn' },
   }),
 };
 
@@ -51,7 +56,6 @@ export const App: React.FC = () => {
   const [currentScreen, setCurrentScreen] = useState<Screen>('landing');
   const [direction, setDirection] = useState<number>(1);
   const [replayKey, setReplayKey] = useState<number>(0);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   const currentIndex = SCREENS.findIndex((s) => s.id === currentScreen);
   const currentMeta = SCREENS[currentIndex] || SCREENS[0];
@@ -83,21 +87,17 @@ export const App: React.FC = () => {
     setCurrentScreen('landing');
   };
 
-  // Scroll to top whenever screen changes
-  useEffect(() => {
-    scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [currentScreen]);
-
-  // Keyboard navigation support (ArrowRight / ArrowLeft / Space)
+  // Keyboard navigation support (ArrowRight / ArrowLeft)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Don't intercept if user is typing in an input
       if (['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName)) {
         return;
       }
-      if (e.key === 'ArrowRight') {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
         goToNext();
       } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
         goToPrev();
       }
     };
@@ -112,34 +112,33 @@ export const App: React.FC = () => {
       key={replayKey}
       className="relative min-h-screen w-full overflow-hidden flex flex-col items-center justify-center bg-gradient-to-br from-romantic-cream-100 via-romantic-pink-50 to-romantic-lavender-100 selection:bg-rose-200"
     >
-      {/* Ambient Gradient Background Glows for Desktop */}
+      {/* Ambient Gradient Background Glows */}
       {!isDarkFinal && (
         <>
           <div className="absolute top-[-10%] left-[-10%] w-[55vw] h-[55vw] max-w-[650px] max-h-[650px] rounded-full bg-gradient-to-br from-romantic-pink-200/55 to-romantic-rose/30 blur-3xl pointer-events-none transform -rotate-12" />
           <div className="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] max-w-[700px] max-h-[700px] rounded-full bg-gradient-to-tl from-romantic-lavender-200/60 to-romantic-pink-300/35 blur-3xl pointer-events-none" />
-          <div className="absolute top-[35%] right-[10%] w-[35vw] h-[35vw] max-w-[400px] max-h-[400px] rounded-full bg-romantic-cream-300/40 blur-3xl pointer-events-none" />
         </>
       )}
 
       {/* Floating Animated Hearts, Stars & Petals */}
       <FloatingParticles />
 
-      {/* PHONE-SIZED CARD FRAME CONTAINER */}
-      <div className="relative z-20 w-full sm:max-w-[420px] h-[100dvh] sm:h-[88vh] sm:max-h-[850px] sm:min-h-[650px] sm:rounded-[42px] sm:border-[7px] sm:border-white/90 shadow-[0_25px_80px_rgba(244,63,94,0.35)] sm:ring-1 sm:ring-romantic-pink-200/50 flex flex-col overflow-hidden bg-gradient-to-b from-white/95 via-romantic-pink-50/90 to-romantic-lavender-100/90 backdrop-blur-xl transition-colors duration-700">
+      {/* PHONE-ONLY CARD CONTAINER */}
+      <div className="relative z-20 w-full sm:max-w-[410px] h-[100dvh] sm:h-[92vh] sm:max-h-[840px] sm:min-h-[620px] sm:rounded-[38px] sm:border-[7px] sm:border-white/95 shadow-[0_25px_80px_rgba(244,63,94,0.35)] sm:ring-1 sm:ring-romantic-pink-200/50 flex flex-col overflow-hidden bg-gradient-to-b from-white/95 via-romantic-pink-50/90 to-romantic-lavender-100/90 backdrop-blur-xl transition-colors duration-500">
         
-        {/* TOP PHONE STATUS & STORY HEADER */}
+        {/* TOP PHONE STATUS & STORY PROGRESS BARS */}
         <header
-          className={`w-full pt-2 pb-1.5 px-3 flex flex-col gap-1.5 z-30 transition-colors duration-500 border-b ${
+          className={`w-full pt-2 pb-1.5 px-3 flex flex-col gap-1 z-30 transition-colors duration-500 border-b select-none ${
             isDarkFinal
-              ? 'bg-slate-950/80 border-white/10 text-white'
-              : 'bg-white/80 border-romantic-pink-200/50 text-slate-800'
+              ? 'bg-slate-950/85 border-white/10 text-white'
+              : 'bg-white/85 border-romantic-pink-200/60 text-slate-800'
           }`}
         >
-          {/* Simulated Dynamic Island / Notch */}
+          {/* Top Notch Status Bar */}
           <div className="w-full flex items-center justify-between px-1">
             <span
-              className={`text-[11px] font-semibold tracking-tight ${
-                isDarkFinal ? 'text-slate-300' : 'text-slate-500'
+              className={`text-[11px] font-bold tracking-tight ${
+                isDarkFinal ? 'text-slate-300' : 'text-slate-600'
               }`}
             >
               ❤️ Alka & Ankit
@@ -147,18 +146,18 @@ export const App: React.FC = () => {
 
             {/* Dynamic Island pill */}
             <div
-              className={`h-4.5 px-3 rounded-full flex items-center justify-center gap-1.5 shadow-inner text-[10px] font-medium tracking-wide ${
+              className={`h-4 px-2.5 rounded-full flex items-center justify-center gap-1 shadow-inner text-[9px] font-medium tracking-wide ${
                 isDarkFinal
                   ? 'bg-slate-900 border border-white/20 text-romantic-pink-300'
                   : 'bg-slate-900 text-white'
               }`}
             >
               <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping inline-block" />
-              <span>For My Favourite Person</span>
+              <span>Birthday Story</span>
             </div>
 
             {/* Header Audio Toggle */}
-            <div className="scale-85 origin-right">
+            <div className="scale-80 origin-right">
               <MusicPlayer
                 className={
                   isDarkFinal
@@ -169,8 +168,8 @@ export const App: React.FC = () => {
             </div>
           </div>
 
-          {/* 6-SEGMENT STORY PROGRESS BARS (Tap to Navigate) */}
-          <div className="flex items-center gap-1.5 w-full pt-1 px-0.5">
+          {/* 9-SEGMENT INSTAGRAM-STYLE STORY PROGRESS BARS */}
+          <div className="flex items-center gap-1 w-full pt-0.5 px-0.5">
             {SCREENS.map((screen, idx) => {
               const isPast = idx < currentIndex;
               const isCurrent = idx === currentIndex;
@@ -179,7 +178,7 @@ export const App: React.FC = () => {
                 <button
                   key={screen.id}
                   onClick={() => goToIndex(idx)}
-                  className="flex-1 h-1.5 rounded-full overflow-hidden bg-romantic-pink-200/50 relative cursor-pointer group transition-all"
+                  className="flex-1 h-1 rounded-full overflow-hidden bg-romantic-pink-200/50 relative cursor-pointer transition-all"
                   aria-label={`Jump to ${screen.title}`}
                   title={`${screen.title} ${screen.icon}`}
                 >
@@ -198,15 +197,15 @@ export const App: React.FC = () => {
           </div>
 
           {/* Current Story Card Indicator Title */}
-          <div className="w-full flex items-center justify-between text-[11px] px-1 font-medium">
+          <div className="w-full flex items-center justify-between text-[11px] px-1 font-medium pt-0.5">
             <span
               className={`flex items-center gap-1 ${
                 isDarkFinal ? 'text-romantic-pink-300' : 'text-romantic-deepRose'
               }`}
             >
-              <Heart className="w-3 h-3 fill-current inline" />
+              <Heart className="w-3 h-3 fill-current inline text-rose-500" />
               <span className="font-semibold">
-                Card {currentIndex + 1} of 6: {currentMeta.title} {currentMeta.icon}
+                Card {currentIndex + 1} of {SCREENS.length}: {currentMeta.title} {currentMeta.icon}
               </span>
             </span>
 
@@ -215,19 +214,19 @@ export const App: React.FC = () => {
                 isDarkFinal ? 'text-slate-400' : 'text-slate-400'
               }`}
             >
-              Tap card or Next 👉
+              Tap Next 👉
             </span>
           </div>
         </header>
 
-        {/* SCREEN SCROLLABLE VIEWPORT */}
+        {/* SCREEN VIEWPORT: 100% SINGLE-SCREEN CARD (NO SCROLLING) */}
         <main
-          ref={scrollContainerRef}
-          className={`flex-1 overflow-y-auto no-scrollbar scroll-smooth relative w-full flex flex-col ${
+          className={`flex-1 relative w-full h-full overflow-hidden flex flex-col justify-between ${
             isDarkFinal ? 'bg-slate-950 text-white' : ''
           }`}
         >
           <AnimatePresence mode="wait" custom={direction}>
+            {/* Card 1: Welcome Surprise Box */}
             {currentScreen === 'landing' && (
               <motion.div
                 key="landing"
@@ -236,12 +235,13 @@ export const App: React.FC = () => {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="w-full flex-1 flex flex-col"
+                className="w-full h-full flex-1 flex flex-col justify-between overflow-hidden"
               >
                 <LandingPage onOpenSurprise={goToNext} />
               </motion.div>
             )}
 
+            {/* Card 2: Birthday Cake & Wish */}
             {currentScreen === 'celebration' && (
               <motion.div
                 key="celebration"
@@ -250,32 +250,88 @@ export const App: React.FC = () => {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="w-full flex-1 flex flex-col"
+                className="w-full h-full flex-1 flex flex-col justify-between overflow-hidden"
               >
-                <CelebrationScreen
-                  onNavigateToMemories={goToNext}
-                  onBackToLanding={goToPrev}
-                />
+                <CelebrationScreen onNavigateToMemories={goToNext} />
               </motion.div>
             )}
 
-            {currentScreen === 'memories' && (
+            {/* Card 3: Memory 1 - The Day We First Met (College Gate) */}
+            {currentScreen === 'story-1' && (
               <motion.div
-                key="memories"
+                key="story-1"
                 custom={direction}
                 variants={slideVariants}
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="w-full flex-1 flex flex-col"
+                className="w-full h-full flex-1 flex flex-col justify-between overflow-hidden"
               >
-                <MemoriesSection
-                  onNavigateToLetter={goToNext}
-                  onBackToCelebration={goToPrev}
+                <StoryMomentCard
+                  moment={TIMELINE_MOMENTS[0]}
+                  part={1}
+                  imageUrl="/images/memories/memory1.svg"
+                  onNext={goToNext}
                 />
               </motion.div>
             )}
 
+            {/* Card 4: Memory 2 - Our First Special Moment (Station Dropping) */}
+            {currentScreen === 'story-2' && (
+              <motion.div
+                key="story-2"
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                className="w-full h-full flex-1 flex flex-col justify-between overflow-hidden"
+              >
+                <StoryMomentCard
+                  moment={TIMELINE_MOMENTS[1]}
+                  part={2}
+                  imageUrl="/images/memories/memory2.svg"
+                  onNext={goToNext}
+                />
+              </motion.div>
+            )}
+
+            {/* Card 5: Memory 3 - A Day Full of Laughter (Endless Joy) */}
+            {currentScreen === 'story-3' && (
+              <motion.div
+                key="story-3"
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                className="w-full h-full flex-1 flex flex-col justify-between overflow-hidden"
+              >
+                <StoryMomentCard
+                  moment={TIMELINE_MOMENTS[2]}
+                  part={3}
+                  imageUrl="/images/memories/memory3.svg"
+                  onNext={goToNext}
+                />
+              </motion.div>
+            )}
+
+            {/* Card 6: Photo Memories Album (6 Polaroids) */}
+            {currentScreen === 'photos' && (
+              <motion.div
+                key="photos"
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                className="w-full h-full flex-1 flex flex-col justify-between overflow-hidden"
+              >
+                <PhotoGalleryCard onNext={goToNext} />
+              </motion.div>
+            )}
+
+            {/* Card 7: Love Letter From My Heart */}
             {currentScreen === 'letter' && (
               <motion.div
                 key="letter"
@@ -284,15 +340,13 @@ export const App: React.FC = () => {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="w-full flex-1 flex flex-col"
+                className="w-full h-full flex-1 flex flex-col justify-between overflow-hidden"
               >
-                <LoveLetterSection
-                  onNavigateToReasons={goToNext}
-                  onBackToMemories={goToPrev}
-                />
+                <LoveLetterCard onNext={goToNext} />
               </motion.div>
             )}
 
+            {/* Card 8: Reasons Why I Love You */}
             {currentScreen === 'reasons' && (
               <motion.div
                 key="reasons"
@@ -301,15 +355,13 @@ export const App: React.FC = () => {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="w-full flex-1 flex flex-col"
+                className="w-full h-full flex-1 flex flex-col justify-between overflow-hidden"
               >
-                <ReasonsSection
-                  onNavigateToFinalSurprise={goToNext}
-                  onBackToLetter={goToPrev}
-                />
+                <ReasonsSection onNavigateToFinalSurprise={goToNext} />
               </motion.div>
             )}
 
+            {/* Card 9: The Final Surprise & Replay */}
             {currentScreen === 'final' && (
               <motion.div
                 key="final"
@@ -318,12 +370,9 @@ export const App: React.FC = () => {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="w-full flex-1 flex flex-col"
+                className="w-full h-full flex-1 flex flex-col justify-between overflow-hidden"
               >
-                <FinalSurpriseSection
-                  onReplay={handleReplay}
-                  onBackToReasons={goToPrev}
-                />
+                <FinalSurpriseSection onReplay={handleReplay} />
               </motion.div>
             )}
           </AnimatePresence>
@@ -331,7 +380,7 @@ export const App: React.FC = () => {
 
         {/* BOTTOM PHONE NAVIGATION BAR ("Tap tap krne pr next khule") */}
         <footer
-          className={`w-full px-3 py-2.5 flex items-center justify-between gap-2 border-t z-30 transition-colors duration-500 backdrop-blur-md ${
+          className={`w-full px-3 py-2 flex items-center justify-between gap-2 border-t z-30 transition-colors duration-500 backdrop-blur-md select-none ${
             isDarkFinal
               ? 'bg-slate-950/90 border-white/15'
               : 'bg-white/85 border-romantic-pink-200/60'
