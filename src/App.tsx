@@ -149,11 +149,11 @@ export const App: React.FC = () => {
               className={`h-4 px-2.5 rounded-full flex items-center justify-center gap-1 shadow-inner text-[9px] font-medium tracking-wide ${
                 isDarkFinal
                   ? 'bg-slate-900 border border-white/20 text-romantic-pink-300'
-                  : 'bg-slate-900 text-white'
+                  : 'bg-gradient-to-r from-romantic-pink-500 to-rose-500 text-white'
               }`}
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping inline-block" />
-              <span>Birthday Story</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-200 animate-ping inline-block" />
+              <span>👑 Birthday Queen</span>
             </div>
 
             {/* Header Audio Toggle */}
@@ -219,9 +219,9 @@ export const App: React.FC = () => {
           </div>
         </header>
 
-        {/* SCREEN VIEWPORT: 100% SINGLE-SCREEN CARD (NO SCROLLING) */}
+        {/* SCREEN VIEWPORT: 100% SINGLE-SCREEN CARD WITH SAFE INNER SCROLL */}
         <main
-          className={`flex-1 relative w-full h-full overflow-hidden flex flex-col justify-between ${
+          className={`flex-1 min-h-0 relative w-full overflow-hidden flex flex-col justify-between ${
             isDarkFinal ? 'bg-slate-950 text-white' : ''
           }`}
         >
@@ -235,7 +235,7 @@ export const App: React.FC = () => {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="w-full h-full flex-1 flex flex-col justify-between overflow-hidden"
+                className="w-full h-full min-h-0 flex-1 flex flex-col justify-between overflow-hidden"
               >
                 <LandingPage onOpenSurprise={goToNext} />
               </motion.div>
@@ -250,7 +250,7 @@ export const App: React.FC = () => {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="w-full h-full flex-1 flex flex-col justify-between overflow-hidden"
+                className="w-full h-full min-h-0 flex-1 flex flex-col justify-between overflow-hidden"
               >
                 <CelebrationScreen onNavigateToMemories={goToNext} />
               </motion.div>
@@ -265,12 +265,12 @@ export const App: React.FC = () => {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="w-full h-full flex-1 flex flex-col justify-between overflow-hidden"
+                className="w-full h-full min-h-0 flex-1 flex flex-col justify-between overflow-hidden"
               >
                 <StoryMomentCard
                   moment={TIMELINE_MOMENTS[0]}
                   part={1}
-                  imageUrl="/images/memories/memory1.svg"
+                  imageUrl="/photos/photo4.jpg"
                   onNext={goToNext}
                 />
               </motion.div>
@@ -285,12 +285,12 @@ export const App: React.FC = () => {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="w-full h-full flex-1 flex flex-col justify-between overflow-hidden"
+                className="w-full h-full min-h-0 flex-1 flex flex-col justify-between overflow-hidden"
               >
                 <StoryMomentCard
                   moment={TIMELINE_MOMENTS[1]}
                   part={2}
-                  imageUrl="/images/memories/memory2.svg"
+                  imageUrl="/photos/photo2.jpg"
                   onNext={goToNext}
                 />
               </motion.div>
@@ -305,18 +305,18 @@ export const App: React.FC = () => {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="w-full h-full flex-1 flex flex-col justify-between overflow-hidden"
+                className="w-full h-full min-h-0 flex-1 flex flex-col justify-between overflow-hidden"
               >
                 <StoryMomentCard
                   moment={TIMELINE_MOMENTS[2]}
                   part={3}
-                  imageUrl="/images/memories/memory3.svg"
+                  imageUrl="/photos/photo5.jpg"
                   onNext={goToNext}
                 />
               </motion.div>
             )}
 
-            {/* Card 6: Photo Memories Album (6 Polaroids) */}
+            {/* Card 6: Photo Memories Album (5 Real Photos) */}
             {currentScreen === 'photos' && (
               <motion.div
                 key="photos"
@@ -325,7 +325,7 @@ export const App: React.FC = () => {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="w-full h-full flex-1 flex flex-col justify-between overflow-hidden"
+                className="w-full h-full min-h-0 flex-1 flex flex-col justify-between overflow-hidden"
               >
                 <PhotoGalleryCard onNext={goToNext} />
               </motion.div>
@@ -340,7 +340,7 @@ export const App: React.FC = () => {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="w-full h-full flex-1 flex flex-col justify-between overflow-hidden"
+                className="w-full h-full min-h-0 flex-1 flex flex-col justify-between overflow-hidden"
               >
                 <LoveLetterCard onNext={goToNext} />
               </motion.div>
@@ -355,7 +355,7 @@ export const App: React.FC = () => {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="w-full h-full flex-1 flex flex-col justify-between overflow-hidden"
+                className="w-full h-full min-h-0 flex-1 flex flex-col justify-between overflow-hidden"
               >
                 <ReasonsSection onNavigateToFinalSurprise={goToNext} />
               </motion.div>
@@ -370,7 +370,7 @@ export const App: React.FC = () => {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="w-full h-full flex-1 flex flex-col justify-between overflow-hidden"
+                className="w-full h-full min-h-0 flex-1 flex flex-col justify-between overflow-hidden"
               >
                 <FinalSurpriseSection onReplay={handleReplay} />
               </motion.div>

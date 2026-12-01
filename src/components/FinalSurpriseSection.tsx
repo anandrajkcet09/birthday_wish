@@ -25,12 +25,10 @@ export const FinalSurpriseSection: React.FC<FinalSurpriseSectionProps> = ({
 
   const handleSendLove = () => {
     soundController.playHeartBurst();
-    setBurstScale(1.35);
+    setBurstScale(1.3);
     setTimeout(() => setBurstScale(1), 400);
-
     setLoveSent(true);
 
-    // Multi-angle fireworks and romantic heart confetti
     try {
       confetti({
         particleCount: 100,
@@ -66,47 +64,40 @@ export const FinalSurpriseSection: React.FC<FinalSurpriseSectionProps> = ({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.4 }}
-      className="relative z-10 w-full h-full py-2 px-1 flex flex-col justify-between items-center text-white overflow-hidden select-none"
+      className="relative z-10 w-full h-full py-2 px-1.5 flex flex-col justify-between items-center text-white overflow-y-auto no-scrollbar select-none"
     >
-      {/* CINEMATIC NIGHT SKY BACKGROUND */}
-      <div className="fixed inset-0 pointer-events-none -z-20 bg-gradient-to-b from-[#090b16] via-[#1a102f] to-[#3a1c3d]" />
+      {/* CINEMATIC NIGHT SKY BACKGROUND (contained in phone card) */}
+      <div className="absolute inset-0 pointer-events-none -z-20 bg-gradient-to-b from-[#090b16] via-[#1a102f] to-[#3a1c3d]" />
 
       {/* Soft Moonlight Corona & Crescent Moon */}
-      <div className="absolute top-8 right-6 sm:right-16 pointer-events-none select-none -z-10">
+      <div className="absolute top-6 right-5 pointer-events-none select-none -z-10">
         <motion.div
-          animate={{ scale: [1, 1.08, 1], opacity: [0.6, 0.85, 0.6] }}
+          animate={{ scale: [1, 1.08, 1], opacity: [0.55, 0.8, 0.55] }}
           transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -top-10 -right-10 w-44 h-44 rounded-full bg-amber-100/25 blur-3xl"
+          className="absolute -top-8 -right-8 w-36 h-36 rounded-full bg-amber-100/20 blur-3xl"
         />
         <motion.div
           animate={{ rotate: [-2, 3, -2] }}
           transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
           className="relative flex items-center justify-center"
         >
-          <Moon className="w-16 h-16 sm:w-20 sm:h-20 text-amber-100/90 drop-shadow-[0_0_25px_rgba(254,243,199,0.7)] fill-amber-50/20" />
-          <Sparkles className="w-5 h-5 text-amber-200 absolute -top-1 -left-2 animate-pulse" />
+          <Moon className="w-12 h-12 text-amber-100/90 drop-shadow-[0_0_20px_rgba(254,243,199,0.7)] fill-amber-50/20" />
+          <Sparkles className="w-4 h-4 text-amber-200 absolute -top-1 -left-2 animate-pulse" />
         </motion.div>
       </div>
 
       {/* Gentle Floating Night Clouds */}
       <motion.div
-        animate={{ x: [-30, 40, -30] }}
-        transition={{ duration: 25, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-20 left-[-5%] opacity-20 pointer-events-none -z-10"
+        animate={{ x: [-20, 30, -20] }}
+        transition={{ duration: 24, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute top-16 left-[-5%] opacity-20 pointer-events-none -z-10"
       >
-        <Cloud className="w-56 h-28 text-romantic-lavender-200 blur-sm" />
-      </motion.div>
-      <motion.div
-        animate={{ x: [30, -40, 30] }}
-        transition={{ duration: 28, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-44 right-[-5%] opacity-20 pointer-events-none -z-10"
-      >
-        <Cloud className="w-72 h-36 text-romantic-pink-200 blur-sm" />
+        <Cloud className="w-44 h-20 text-romantic-lavender-200 blur-sm" />
       </motion.div>
 
       {/* Twinkling Night Stars */}
-      <div className="fixed inset-0 pointer-events-none -z-10">
-        {[...Array(24)].map((_, i) => (
+      <div className="absolute inset-0 pointer-events-none -z-10">
+        {[...Array(18)].map((_, i) => (
           <motion.div
             key={i}
             initial={{ opacity: 0.2 }}
@@ -131,179 +122,136 @@ export const FinalSurpriseSection: React.FC<FinalSurpriseSectionProps> = ({
       </div>
 
       {/* Main Glassmorphism Cinematic Container */}
-      <div className="w-full h-full glass-card rounded-3xl p-3.5 sm:p-5 shadow-2xl relative overflow-hidden flex flex-col justify-between items-center text-center border-white/25 bg-black/40 backdrop-blur-xl">
+      <div className="w-full min-h-full rounded-3xl p-4 sm:p-5 shadow-2xl relative overflow-hidden flex flex-col justify-between items-center text-center border border-white/20 bg-black/35 backdrop-blur-xl">
         {/* Ambient Interior Halo */}
-        <div className="absolute top-0 right-1/4 w-72 h-72 bg-romantic-pink-500/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/4 w-72 h-72 bg-romantic-lavender-500/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-56 h-56 bg-romantic-pink-500/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-1/4 w-56 h-56 bg-romantic-lavender-500/20 rounded-full blur-3xl pointer-events-none" />
 
         {/* Cinematic Header */}
         <motion.div
-          initial={{ y: 20, opacity: 0 }}
+          initial={{ y: 15, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.7 }}
-          className="flex flex-col items-center max-w-xl mx-auto mb-3"
+          transition={{ duration: 0.6 }}
+          className="flex flex-col items-center max-w-xl mx-auto mb-2"
         >
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-romantic-pink-200 text-xs font-medium shadow-sm mb-2 backdrop-blur-md">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-romantic-pink-200 text-xs font-medium shadow-sm mb-2 backdrop-blur-md">
             <Stars className="w-3.5 h-3.5 text-amber-300" />
             <span>Under The Starlight</span>
             <Moon className="w-3 h-3 text-amber-200" />
           </div>
 
-          <h2 className="font-romantic text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight mb-1 drop-shadow-md">
-            One Last Thing, My <span className="font-script text-romantic-pink-300 text-3xl sm:text-4xl">Alka...</span>
+          {/* Couple Keepsake Photo */}
+          <div className="relative mb-2">
+            <div className="w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-romantic-pink-400 via-amber-200 to-romantic-lavender-400 shadow-[0_0_25px_rgba(244,63,113,0.45)]">
+              <img
+                src="/photos/photo3.jpg"
+                alt="Alka and Ankit together"
+                loading="lazy"
+                className="w-full h-full rounded-full object-cover object-top border-2 border-white/90"
+              />
+            </div>
+            <span className="absolute -bottom-1 -right-1 bg-rose-500 text-white rounded-full p-1 shadow-md border border-white/70">
+              <Heart className="w-3 h-3 fill-white" />
+            </span>
+          </div>
+
+          <h2 className="font-romantic text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-tight mb-0.5 drop-shadow-md">
+            One Last Thing, My <span className="font-script text-romantic-pink-300 text-2xl sm:text-3xl">Alka...</span>
           </h2>
 
-          <p className="font-script text-base sm:text-lg text-romantic-pink-200 mt-0.5">
+          <p className="font-script text-sm sm:text-base text-romantic-pink-200">
             "Kyunki tumse behtar koi aur ho hi nahi sakta..."
           </p>
         </motion.div>
 
-        {/* 2. FINAL BIRTHDAY MESSAGE (Smooth Text Reveal) */}
+        {/* FINAL BIRTHDAY MESSAGE */}
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="w-full max-w-xl mx-auto my-3 p-4 sm:p-5 rounded-2xl bg-white/10 border border-white/20 shadow-inner backdrop-blur-md text-left font-romantic text-slate-100 text-xs sm:text-sm leading-relaxed space-y-2.5"
+          transition={{ duration: 0.7, delay: 0.2 }}
+          className="w-full mx-auto my-2 p-3.5 rounded-2xl bg-white/10 border border-white/20 shadow-inner backdrop-blur-md text-left font-romantic text-slate-100 text-xs leading-relaxed space-y-1.5"
         >
-          <motion.p
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
+          <p>
             If I could make one wish today, it would be to see you smile every single day.
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="text-romantic-pink-200 font-semibold"
-          >
+          </p>
+          <p className="text-romantic-pink-200 font-semibold">
             You are one of the most beautiful parts of my life.
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-          >
+          </p>
+          <p>
             No matter how many birthdays come and go, I hope you always remember how special you are.
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 1.0 }}
-          >
-            Keep smiling, keep shining, and keep being the wonderful person you are.
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 1.2 }}
-            className="text-romantic-rose font-bold text-sm sm:text-base pt-1 font-romantic text-center"
-          >
+          </p>
+          <p className="text-romantic-rose font-bold text-sm pt-1 font-romantic text-center">
             Happy Birthday, Alka! ❤️
-          </motion.p>
+          </p>
         </motion.div>
 
-        {/* 3. SPECIAL HEART INTERACTION */}
-        <div className="w-full flex flex-col items-center my-6">
-          {/* Large Glowing Animated Heart */}
-          <div className="relative flex items-center justify-center my-4 cursor-pointer" onClick={handleSendLove}>
-            {/* Pulsing Aura */}
+        {/* SPECIAL HEART INTERACTION */}
+        <div className="w-full flex flex-col items-center my-2">
+          <div className="relative flex items-center justify-center my-2 cursor-pointer" onClick={handleSendLove}>
             <motion.div
               animate={{
                 scale: [1, 1.25, 1],
                 opacity: [0.4, 0.8, 0.4],
               }}
               transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-tr from-romantic-pink-500 via-rose-500 to-romantic-lavender-500 blur-2xl pointer-events-none"
+              className="absolute w-24 h-24 rounded-full bg-gradient-to-tr from-romantic-pink-500 via-rose-500 to-romantic-lavender-500 blur-2xl pointer-events-none"
             />
 
-            {/* Heart Icon with Spring / Burst Animation */}
             <motion.div
-              animate={{
-                scale: burstScale,
-              }}
+              animate={{ scale: burstScale }}
               transition={{ type: 'spring', stiffness: 350, damping: 15 }}
-              whileHover={{ scale: 1.15 }}
-              className="relative z-10 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-rose-600 via-romantic-deepRose to-pink-500 shadow-[0_0_35px_rgba(244,63,113,0.8)] border border-white/50 flex items-center justify-center text-white"
+              whileHover={{ scale: 1.12 }}
+              className="relative z-10 w-16 h-16 rounded-full bg-gradient-to-tr from-rose-600 via-romantic-deepRose to-pink-500 shadow-[0_0_25px_rgba(244,63,113,0.8)] border border-white/50 flex items-center justify-center text-white"
             >
-              <Heart className="w-12 h-12 sm:w-14 sm:h-14 fill-white text-white drop-shadow-md animate-pulse" />
+              <Heart className="w-8 h-8 fill-white text-white drop-shadow-md animate-pulse" />
             </motion.div>
           </div>
 
-          {/* Interactive Button: "Send You All My Love ❤️" */}
           <motion.button
-            whileHover={{ scale: 1.05 }}
+            whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
             onClick={handleSendLove}
-            className="group relative overflow-hidden px-8 py-3.5 rounded-full bg-gradient-to-r from-romantic-pink-500 via-rose-500 to-romantic-lavender-500 hover:from-romantic-pink-600 hover:to-romantic-lavender-600 text-white font-semibold text-base sm:text-lg shadow-xl shadow-romantic-pink-500/40 transition-all duration-300 flex items-center gap-2.5 cursor-pointer mt-2"
+            className="group relative overflow-hidden px-6 py-2.5 rounded-full bg-gradient-to-r from-romantic-pink-500 via-rose-500 to-romantic-lavender-500 hover:from-romantic-pink-600 hover:to-romantic-lavender-600 text-white font-semibold text-sm shadow-xl shadow-romantic-pink-500/40 transition-all duration-300 flex items-center gap-2 cursor-pointer mt-1"
           >
             <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />
-            <Send className="w-4 h-4 text-amber-200 group-hover:translate-x-0.5 -rotate-12 transition-transform" />
+            <Send className="w-3.5 h-3.5 text-amber-200 group-hover:translate-x-0.5 -rotate-12 transition-transform" />
             <span>Send You All My Love ❤️</span>
           </motion.button>
 
-          {/* Revealed Love Message */}
           <AnimatePresence>
             {loveSent && (
               <motion.div
-                initial={{ opacity: 0, scale: 0.85, y: 15 }}
+                initial={{ opacity: 0, scale: 0.85, y: 10 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ type: 'spring', damping: 14 }}
-                className="mt-4 px-6 py-2.5 rounded-full bg-white/20 border border-white/30 text-white font-romantic font-semibold text-sm sm:text-base shadow-lg backdrop-blur-md flex items-center gap-2"
+                className="mt-2.5 px-4 py-1.5 rounded-full bg-white/20 border border-white/30 text-white font-romantic font-semibold text-xs shadow-lg backdrop-blur-md flex items-center gap-1.5"
               >
                 <span>Sending you endless love, hugs and happiness! ❤️</span>
-                <Sparkles className="w-4 h-4 text-amber-300 fill-amber-300" />
+                <Sparkles className="w-3.5 h-3.5 text-amber-300 fill-amber-300 shrink-0" />
               </motion.div>
             )}
           </AnimatePresence>
         </div>
 
-        {/* 4. FINAL SIGNATURE */}
-        <div className="w-full mt-6 pt-6 border-t border-white/20 flex flex-col items-center text-center">
-          <p className="font-romantic text-xs sm:text-sm uppercase tracking-widest text-slate-300 mb-1">
+        {/* FINAL SIGNATURE & REPLAY */}
+        <div className="w-full mt-2 pt-3 border-t border-white/20 flex flex-col items-center text-center">
+          <p className="font-romantic text-[10px] uppercase tracking-widest text-slate-300">
             Forever Your Favourite Person
           </p>
-          <motion.span
-            initial={{ opacity: 0, y: 5 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="font-script text-4xl sm:text-5xl text-romantic-pink-300 font-bold tracking-wider drop-shadow-md"
-          >
+          <span className="font-script text-2xl sm:text-3xl text-romantic-pink-300 font-bold tracking-wider drop-shadow-md mb-2">
             With Love, Ankit ❤️
-          </motion.span>
-        </div>
-
-        {/* 6. REPLAY EXPERIENCE */}
-        <div className="w-full mt-10 pt-6 border-t border-white/15 flex flex-col items-center text-center">
-          <p className="text-xs sm:text-sm text-slate-300 font-medium mb-3">
-            Want to relive this little surprise?
-          </p>
+          </span>
 
           <button
             onClick={onReplay}
-            className="group px-6 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/30 text-xs sm:text-sm font-semibold transition-all duration-300 shadow-md flex items-center gap-2 cursor-pointer hover:scale-105 active:scale-95"
+            className="group px-5 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/30 text-xs font-semibold transition-all duration-300 shadow-md flex items-center gap-1.5 cursor-pointer hover:scale-105 active:scale-95"
             aria-label="Replay Our Story"
           >
-            <RotateCcw className="w-4 h-4 group-hover:-rotate-90 transition-transform duration-300" />
+            <RotateCcw className="w-3.5 h-3.5 group-hover:-rotate-90 transition-transform duration-300" />
             <span>Replay Our Story ↻</span>
           </button>
         </div>
       </div>
-
-      {/* Cinematic Footer */}
-      <footer className="text-center py-4 mt-2">
-        <p className="text-xs text-slate-400 font-medium flex items-center justify-center gap-1.5">
-          <span>Made for Alka</span>
-          <span>•</span>
-          <span className="text-romantic-pink-300 font-romantic">Happy Birthday Alka</span>
-          <Heart className="w-3.5 h-3.5 fill-romantic-pink-400 text-romantic-pink-400 inline" />
-        </p>
-      </footer>
     </motion.div>
   );
 };
