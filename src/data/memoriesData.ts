@@ -41,6 +41,22 @@ export const MEMORY_PHOTOS: MemoryPhoto[] = [
     rotation: -2.2,
     tapeStyle: 'bg-lavender-200/85 -rotate-2',
   },
+  {
+    id: 6,
+    imageUrl: '/photos/photo6.jpg',
+    caption: 'I Wish I Could Pause Time Here ⏳❤️',
+    date: 'Some Moments Stay Forever',
+    rotation: 1.5,
+    tapeStyle: 'bg-rose-200/85 rotate-1',
+  },
+  {
+    id: 7,
+    imageUrl: '/photos/photo7.jpg',
+    caption: 'A Beautiful Place, A Beautiful Memory 🌸',
+    date: 'Forever Special',
+    rotation: -1.8,
+    tapeStyle: 'bg-purple-200/85 -rotate-2',
+  },
 ];
 
 export const TIMELINE_MOMENTS: TimelineMoment[] = [

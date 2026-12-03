@@ -290,7 +290,7 @@ export const App: React.FC = () => {
                 <StoryMomentCard
                   moment={TIMELINE_MOMENTS[1]}
                   part={2}
-                  imageUrl="/photos/photo2.jpg"
+                  imageUrl="/photos/photo6.jpg"
                   onNext={goToNext}
                 />
               </motion.div>

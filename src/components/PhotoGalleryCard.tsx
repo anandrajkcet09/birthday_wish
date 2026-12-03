@@ -98,8 +98,8 @@ export const PhotoGalleryCard: React.FC<PhotoGalleryCardProps> = ({ onNext }) =>
             </motion.div>
           </AnimatePresence>
 
-          {/* Mini 5 Thumbnails Row */}
-          <div className="flex items-center gap-2 mt-3">
+          {/* Mini Thumbnails Row */}
+          <div className="flex flex-wrap items-center justify-center gap-1.5 mt-3">
             {MEMORY_PHOTOS.map((photo, idx) => (
               <button
                 key={photo.id}
